@@ -1,0 +1,15 @@
+Flask==3.0.3
+Flask-Login==0.6.3
+Flask-SQLAlchemy==3.1.1
+SQLAlchemy==2.0.36
+Werkzeug==3.0.6
+Jinja2==3.1.6
+MarkupSafe==2.1.5
+itsdangerous==2.2.0
+click==8.1.8
+blinker==1.8.2
+markdown==3.7
+bleach==6.2.0
+gunicorn==23.0.0
+pytest==8.3.5
+pytest-mock==3.14.0

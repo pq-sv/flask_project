@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Новая рецензия{% endblock %}
+{% block content %}
+<h1>Рецензия на книгу «{{ book.title }}»</h1>
+<form method="post" class="col-lg-8">
+    <div class="mb-3">
+        <label class="form-label">Оценка</label>
+        <select class="form-select {% if errors.get('rating') %}is-invalid{% endif %}" name="rating">
+            <option value="5" {% if rating == '5' %}selected{% endif %}>отлично</option>
+            <option value="4" {% if rating == '4' %}selected{% endif %}>хорошо</option>
+            <option value="3" {% if rating == '3' %}selected{% endif %}>удовлетворительно</option>
+            <option value="2" {% if rating == '2' %}selected{% endif %}>неудовлетворительно</option>
+            <option value="1" {% if rating == '1' %}selected{% endif %}>плохо</option>
+            <option value="0" {% if rating == '0' %}selected{% endif %}>ужасно</option>
+        </select>
+        {% if errors.get('rating') %}<div class="invalid-feedback">{{ errors.rating }}</div>{% endif %}
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Текст рецензии</label>
+        <textarea class="form-control {% if errors.get('text') %}is-invalid{% endif %}" name="text" rows="7">{{ text }}</textarea>
+        {% if errors.get('text') %}<div class="invalid-feedback">{{ errors.text }}</div>{% endif %}
+        <div class="form-text">Можно использовать Markdown.</div>
+    </div>
+    <button class="btn btn-primary" type="submit">Сохранить</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('show_book', book_id=book.id) }}">Отмена</a>
+</form>
+{% endblock %}

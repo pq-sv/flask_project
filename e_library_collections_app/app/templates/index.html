@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}Главная — Электронная библиотека{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Книги</h1>
+    {% if can('create_book') %}
+        <a class="btn btn-primary" href="{{ url_for('create_book') }}">Добавить книгу</a>
+    {% endif %}
+</div>
+
+{% if books %}
+<div class="row g-4">
+    {% for book in books %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card book-card h-100">
+            {% if book.cover %}
+                <img class="card-img-top book-cover" src="{{ url_for('cover_file', filename=book.cover.filename) }}" alt="Обложка {{ book.title }}">
+            {% endif %}
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{ book.title }}</h5>
+                <p class="card-text mb-1"><strong>Автор:</strong> {{ book.author }}</p>
+                <p class="card-text mb-1"><strong>Год:</strong> {{ book.year }}</p>
+                <p class="card-text mb-1"><strong>Жанры:</strong> {{ book.genre_names }}</p>
+                <p class="card-text mb-3"><strong>Средняя оценка:</strong> {{ book.average_rating }}; <strong>рецензий:</strong> {{ book.review_count }}</p>
+                <div class="mt-auto d-flex flex-wrap gap-2">
+                    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('show_book', book_id=book.id) }}">Просмотр</a>
+                    {% if can('edit_book') %}
+                        <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('edit_book', book_id=book.id) }}">Редактирование</a>
+                    {% endif %}
+                    {% if can('delete_book') %}
+                        <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteBook{{ book.id }}">Удалить</button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% if can('delete_book') %}
+    <div class="modal fade" id="deleteBook{{ book.id }}" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Удаление книги</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">Вы уверены, что хотите удалить книгу {{ book.title }}?</div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Нет</button>
+                    <form method="post" action="{{ url_for('delete_book', book_id=book.id) }}">
+                        <button type="submit" class="btn btn-danger">Да</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+</div>
+
+{% if pagination.pages > 1 %}
+<nav class="mt-4">
+    <ul class="pagination">
+        {% if pagination.has_prev %}<li class="page-item"><a class="page-link" href="{{ url_for('index', page=pagination.prev_num) }}">Назад</a></li>{% endif %}
+        {% for page in pagination.iter_pages() %}
+            {% if page %}<li class="page-item {% if page == pagination.page %}active{% endif %}"><a class="page-link" href="{{ url_for('index', page=page) }}">{{ page }}</a></li>{% endif %}
+        {% endfor %}
+        {% if pagination.has_next %}<li class="page-item"><a class="page-link" href="{{ url_for('index', page=pagination.next_num) }}">Вперёд</a></li>{% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% else %}
+<p class="text-muted">Книг пока нет.</p>
+{% endif %}
+{% endblock %}

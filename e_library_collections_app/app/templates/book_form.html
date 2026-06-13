@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% from '_book_form_macro.html' import book_form %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+{{ book_form(request.path, mode, genres, errors, form_data, book) }}
+{% endblock %}

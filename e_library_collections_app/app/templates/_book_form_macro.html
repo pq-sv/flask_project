@@ -1,0 +1,55 @@
+{% macro book_form(action, mode, genres, errors, form_data, book=None) %}
+<form method="post" action="{{ action }}" {% if mode == 'create' %}enctype="multipart/form-data"{% endif %}>
+    <div class="mb-3">
+        <label class="form-label">Название</label>
+        <input class="form-control {% if errors.get('title') %}is-invalid{% endif %}" name="title" value="{{ form_data.get('title', '') }}">
+        {% if errors.get('title') %}<div class="invalid-feedback">{{ errors.title }}</div>{% endif %}
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Краткое описание</label>
+        <textarea class="form-control {% if errors.get('description') %}is-invalid{% endif %}" name="description" rows="6">{{ form_data.get('description', '') }}</textarea>
+        {% if errors.get('description') %}<div class="invalid-feedback">{{ errors.description }}</div>{% endif %}
+        <div class="form-text">Можно использовать Markdown.</div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Год</label>
+            <input class="form-control {% if errors.get('year') %}is-invalid{% endif %}" name="year" value="{{ form_data.get('year', '') }}">
+            {% if errors.get('year') %}<div class="invalid-feedback">{{ errors.year }}</div>{% endif %}
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Объём, страниц</label>
+            <input class="form-control {% if errors.get('pages') %}is-invalid{% endif %}" name="pages" value="{{ form_data.get('pages', '') }}">
+            {% if errors.get('pages') %}<div class="invalid-feedback">{{ errors.pages }}</div>{% endif %}
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Издательство</label>
+            <input class="form-control {% if errors.get('publisher') %}is-invalid{% endif %}" name="publisher" value="{{ form_data.get('publisher', '') }}">
+            {% if errors.get('publisher') %}<div class="invalid-feedback">{{ errors.publisher }}</div>{% endif %}
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Автор</label>
+        <input class="form-control {% if errors.get('author') %}is-invalid{% endif %}" name="author" value="{{ form_data.get('author', '') }}">
+        {% if errors.get('author') %}<div class="invalid-feedback">{{ errors.author }}</div>{% endif %}
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Жанры</label>
+        <select class="form-select {% if errors.get('genres') %}is-invalid{% endif %}" name="genres" multiple size="5">
+            {% for genre in genres %}
+                <option value="{{ genre.id }}" {% if genre.id in form_data.get('genre_ids', []) %}selected{% endif %}>{{ genre.name }}</option>
+            {% endfor %}
+        </select>
+        {% if errors.get('genres') %}<div class="invalid-feedback">{{ errors.genres }}</div>{% endif %}
+    </div>
+    {% if mode == 'create' %}
+    <div class="mb-3">
+        <label class="form-label">Обложка</label>
+        <input class="form-control {% if errors.get('cover') %}is-invalid{% endif %}" name="cover" type="file" accept="image/*">
+        {% if errors.get('cover') %}<div class="invalid-feedback">{{ errors.cover }}</div>{% endif %}
+    </div>
+    {% endif %}
+    <button class="btn btn-primary" type="submit">Сохранить</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Отмена</a>
+</form>
+{% endmacro %}

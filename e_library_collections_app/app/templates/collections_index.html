@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Мои подборки{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Мои подборки</h1>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newCollection">Добавить подборку</button>
+</div>
+<table class="table table-striped align-middle">
+    <thead><tr><th>Название</th><th>Количество книг</th><th>Действия</th></tr></thead>
+    <tbody>
+    {% for collection in collections %}
+    <tr>
+        <td>{{ collection.title }}</td>
+        <td>{{ collection.books|length }}</td>
+        <td><a class="btn btn-outline-primary btn-sm" href="{{ url_for('show_collection', collection_id=collection.id) }}">Просмотр</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3" class="text-muted">Подборок пока нет.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+<div class="modal fade" id="newCollection" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Новая подборка</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" action="{{ url_for('create_collection') }}">
+                <div class="modal-body">
+                    <label class="form-label">Название подборки</label>
+                    <input class="form-control" name="title" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Добавить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
